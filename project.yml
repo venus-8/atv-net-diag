@@ -9,12 +9,12 @@ options:
   # git-derived MARKETING_VERSION / CURRENT_PROJECT_VERSION on every
   # `xcodegen generate` — see `configFiles` below and
   # scripts/project-generation.sh.
-  preGenCommand: ./scripts/project-generation.sh xcconfig
+  preGenCommand: /bin/bash ./scripts/project-generation.sh xcconfig
   # postGenCommand stamps which project.yml (and source-file set) the
   # project was generated from, so the "Verify Generated Project" build
   # phase can detect a stale project by CONTENT (see
   # scripts/project-generation.sh).
-  postGenCommand: ./scripts/project-generation.sh stamp
+  postGenCommand: /bin/bash ./scripts/project-generation.sh stamp
 # Version values are REAL BUILD SETTINGS, never a post-build plist patch —
 # see scripts/project-generation.sh. Do NOT add MARKETING_VERSION or
 # CURRENT_PROJECT_VERSION under any target's `settings:`.
@@ -63,7 +63,7 @@ targets:
       - name: "Verify Generated Project"
         script: |
           #!/bin/sh
-          "${SRCROOT}/scripts/project-generation.sh" check
+          /bin/bash "${SRCROOT}/scripts/project-generation.sh" check
         basedOnDependencyAnalysis: false
 schemes:
   AtvNetDiag:
