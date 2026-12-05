@@ -166,7 +166,7 @@ chatgpt/
 deepseek/
 deepsek/
 
-# Agent and workshop paths. Listed so an accidental drop is not published.
+# Agent paths. Listed so an accidental drop is not published.
 CLAUDE.md
 AGENTS.md
 claude-memory/
