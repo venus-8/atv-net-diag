@@ -5,32 +5,12 @@ options:
     tvOS: "26.0"
   developmentLanguage: en
   createIntermediateGroups: true
-  # Writes Config/Version.xcconfig with the
-  # git-derived MARKETING_VERSION / CURRENT_PROJECT_VERSION on every
-  # `xcodegen generate` — see `configFiles` below and
-  # scripts/project-generation.sh.
-  preGenCommand: /bin/bash ./scripts/project-generation.sh xcconfig
-  # postGenCommand stamps which project.yml (and source-file set) the
-  # project was generated from, so the "Verify Generated Project" build
-  # phase can detect a stale project by CONTENT (see
-  # scripts/project-generation.sh).
-  postGenCommand: /bin/bash ./scripts/project-generation.sh stamp
-# Version values are REAL BUILD SETTINGS, never a post-build plist patch —
-# see scripts/project-generation.sh. Do NOT add MARKETING_VERSION or
-# CURRENT_PROJECT_VERSION under any target's `settings:`.
-configFiles:
-  Debug: Config/Version.xcconfig
-  Release: Config/Version.xcconfig
 settings:
   base:
     SWIFT_VERSION: "5.0"
     # Team id is not stored. Set the team in Xcode (Signing & Capabilities,
-    # Automatic) before Run on a device. An unsigned compile uses
-    # CODE_SIGNING_ALLOWED=NO.
+    # Automatic) before Run on a device.
     CODE_SIGN_STYLE: Automatic
-    # Off project-wide: the "Verify Generated Project" phase must read the
-    # source tree to hash it; sandboxed, it sees nothing and reports STALE.
-    ENABLE_USER_SCRIPT_SANDBOXING: NO
 targets:
   AtvNetDiag:
     type: application
@@ -41,11 +21,6 @@ targets:
     dependencies: []
     info:
       path: AtvNetDiag/Info.plist
-      # xcodegen rewrites these two keys on generate and otherwise stamps
-      # 1.0 / 1, which hides Config/Version.xcconfig.
-      properties:
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.atvnetdiag
@@ -56,15 +31,6 @@ targets:
         # res_ninit / res_getservers live in libresolv (Resolvers.c).
         OTHER_LDFLAGS:
           - -lresolv
-    preBuildScripts:
-      # MUST stay first. A script BUILD PHASE, not a scheme pre-action: Xcode
-      # parses `error:` lines out of a build phase's output. The phase can
-      # only STOP a wrong build, never repair it.
-      - name: "Verify Generated Project"
-        script: |
-          #!/bin/sh
-          /bin/bash "${SRCROOT}/scripts/project-generation.sh" check
-        basedOnDependencyAnalysis: false
 schemes:
   AtvNetDiag:
     build:
